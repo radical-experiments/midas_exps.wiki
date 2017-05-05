@@ -1,4 +1,4 @@
-# Das Throughput experiments SuperMic vs Comet.
+# Dask Throughput experiments SuperMic vs Comet.
 
 The experiments were run 10 times for every node count and process count. I restricted the total number of cores used on Comet per node, from 24 to 20, so that it would be easier if there is any difference in the execution because of the network of the two resources. The upper two figures on each node count show the average throughput
 of the 10 runs along with their error bars. The two bottom figure show one instance of the experiment so that is more clear what is happening on one run.
