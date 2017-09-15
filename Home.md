@@ -13,3 +13,4 @@ Giannis Updates:
 * [5/7/2017](https://github.com/radical-experiments/midas_exps/wiki/giannis_5_7_2017)
 * [5/19/2017](https://github.com/radical-experiments/midas_exps/wiki/giannis_5_19_2017)
 * [8/14/2017](https://github.com/radical-experiments/midas_exps/wiki/giannis_8_14_2017)
+* [9/15/2017](https://github.com/radical-experiments/midas_exps/wiki/giannis_9_15_2017)
