@@ -8,6 +8,7 @@ In order to understand the execution details of the MPI4py implementation, I use
 
 ## Related Work
 
+Understanding the overheads and behavior of MPI4py requires as well an understanding of the studies that exist. Ross Smith [1] executed the Graph 500 benchmark and Fast Correlation-based Filter with a MPI4py and a compiled version. For the compiled versions, any multithreaded was deactivated, so that it can be comparable with Python. In his findings, the python implementation was slower at least one or two orders of magnitude. Another interesting finding was that HDF% read time was smaller with the Python implementation up to 4 ranks. For 8 ranks and above, there was very small, if any improvement in the read time. Bickel et al.[2]
 
 ## MPI4Py Implementation
 
@@ -16,3 +17,8 @@ The MPI4py implementation was used and measured with 2 versions. Both execute ov
 Both versions are load balancing the execution between the number of processes that are been spawned and execute the same function. A significant difference between the two is that the implementation with I/O uses rank 0 to copy and create and copy of the trajectory file. Each process reads the trajectory frames that will use to execute. The result is then gathered to rank 0.
 
 The following figures show the strong scaling of the two versions on Wrangler.
+
+### References
+[1]: Ross Smith, Performance of MPI Codes Written in Python with NumPy and mpi4py, PyHPC2016, November 2016
+
+[2]: Matti Bickel, Adrian Knoth and Mladen Berekovic, Evaluation of Interpreted Languages with Open MPI, EuroMPI 2011
