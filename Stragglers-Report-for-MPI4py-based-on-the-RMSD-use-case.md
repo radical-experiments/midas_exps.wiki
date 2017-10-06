@@ -16,7 +16,7 @@ The MPI4py implementation was used and measured with 2 versions. Both execute ov
 
 Both versions are load balancing the execution between the number of processes that are been spawned and execute the same function. A significant difference between the two is that the implementation with I/O uses rank 0 to copy and create and copy of the trajectory file. Each process reads the trajectory frames that will use to execute. The result is then gathered to rank 0.
 
-The following figures show the strong scaling of the two versions on Wrangler.
+In addition, each implementation was run by using only the physical cores and by using also the hyper-threading capabilities of Wrangler's node. For reference, each node on Wrangler has 12 physical and 4 threads per core. The first setup of this scenario was executed from 12 processes up to 84, while the second from 12 up to 144. That is essentially 1 up to 7 nodes for the first case and 1 up to 4 nodes for the second. 
 
 ### References
 [1]: Ross Smith, Performance of MPI Codes Written in Python with NumPy and mpi4py, PyHPC2016, November 2016
