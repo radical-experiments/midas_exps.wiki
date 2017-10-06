@@ -1,10 +1,13 @@
-# Stragglers Report for MPI4py and Dask based on the RMSD use case
+# Stragglers Report for MPI4py based on the RMSD use case
 
 ## Introduction
 
-This report will include experiment results and incites for the reasons of the straggling tasks that are being observed in the execution of RMSD through [MPI4py](https://mpi4py.readthedocs.io/en/stable/) and [Dask](http://dask.pydata.org/en/latest/).
+This report will include experiment results and incites for the reasons of the straggling tasks that are being observed in the execution of RMSD through [MPI4py](https://mpi4py.readthedocs.io/en/stable/). MPI4py is a python wrapper that allows multiprocessing in python while the communication is done with MPI.
+
+In order to understand the execution details of the MPI4py implementation, I used the probes provided from Mahzad as well as [Tau profiler](http://www.cs.uoregon.edu/research/tau/home.php). The Tau profiler provides profiling information for parallel applications written in C, C++, Java, Fortan and Python. In addition it provides a wrapper for profiling Spark applications.
 
 ## Related Work
+
 
 ## MPI4Py Implementation
 
