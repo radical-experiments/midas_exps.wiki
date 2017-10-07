@@ -8,7 +8,7 @@ In order to understand the execution details of the MPI4py implementation, I use
 
 ## Related Work
 
-Understanding the overheads and behavior of MPI4py requires as well an understanding of the studies that exist. Ross Smith [1] executed the Graph 500 benchmark and Fast Correlation-based Filter with a MPI4py and a compiled version. For the compiled versions, any multithreaded was deactivated, so that it can be comparable with Python. In his findings, the python implementation was slower at least one or two orders of magnitude. Another interesting finding was that HDF% read time was smaller with the Python implementation up to 4 ranks. For 8 ranks and above, there was very small, if any improvement in the read time. Bickel et al.[2]
+Understanding the overheads and behavior of MPI4py requires as well an understanding of the studies that exist. Ross Smith [1] executed the Graph 500 benchmark and Fast Correlation-based Filter with a MPI4py and a compiled version. For the compiled versions, any multithreaded was deactivated, so that it can be comparable with Python. In his findings, the python implementation was slower at least one or two orders of magnitude. Another interesting finding was that HDF% read time was smaller with the Python implementation up to 4 ranks. For 8 ranks and above, there was very small, if any improvement in the read time. Bickel et al.[2] show that implementation of MPI programs via Python and MPI4py can be up to 2 times slower than their C implementations. 
 
 ## MPI4Py Implementation
 
@@ -16,8 +16,7 @@ The MPI4py implementation was used and measured with 2 versions. Both execute ov
 
 Both versions are load balancing the execution between the number of processes that are been spawned and execute the same function. A significant difference between the two is that the implementation with I/O uses rank 0 to copy and create and copy of the trajectory file. Each process reads the trajectory frames that will use to execute. The result is then gathered to rank 0.
 
-In addition, each implementation was run by using only the physical cores and by using also the hyper-threading capabilities of Wrangler's node. For reference, each node on Wrangler has 12 physical and 4 threads per core. The first setup of this scenario was executed from 12 processes up to 84, while the second from 12 up to 144. That is essentially 1 up to 7 nodes for the first case and 1 up to 4 nodes for the second. 
-
+In addition, each implementation was run by using only the physical cores of Wrangler's node. For reference, each node on Wrangler has 24 physical and 2 threads per core. The first setup of this scenario was executed from 24 processes up to 168. That is essentially 1 up to 7 nodes. In all cases as the figures below show there was at least two ranks per node, one per socket, that needed significantly more time that all the other. Because the figures show the inclusive time (the time in that function including the time spent from the functions called from that function) of the block_rmsd function, we understand that the reason for the delays is computational. 
 ### References
 [1]: Ross Smith, Performance of MPI Codes Written in Python with NumPy and mpi4py, PyHPC2016, November 2016
 
