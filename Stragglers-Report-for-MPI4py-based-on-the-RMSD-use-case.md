@@ -16,7 +16,8 @@ The MPI4py implementation was used and measured with 2 versions. Both execute ov
 
 Both versions are load balancing the execution between the number of processes that are been spawned and execute the same function. A significant difference between the two is that the implementation with I/O uses rank 0 to copy and create and copy of the trajectory file. Each process reads the trajectory frames that will use to execute. The result is then gathered to rank 0.
 
-In addition, each implementation was run by using only the physical cores of Wrangler's node. For reference, each node on Wrangler has 24 physical and 2 threads per core. The first setup of this scenario was executed from 24 processes up to 168. That is essentially 1 up to 7 nodes. In all cases as the figures below show there was at least two ranks per node, one per socket, that needed significantly more time that all the other. Because the figures show the inclusive time (the time in that function including the time spent from the functions called from that function) of the block_rmsd function, we understand that the reason for the delays is computational. 
+In addition, each implementation was run by using only the physical cores of Wrangler's node. For reference, each node on Wrangler has 24 physical and 2 threads per core. The setup of this scenario was executed from 24 processes up to 168. That is essentially 1 up to 7 nodes. In all cases as the figures below show there are at least two ranks per node, one per socket, that needed significantly more time that all the other. Because the figures show the inclusive time (the time in that function including the time spent from the functions called from that function) of the block_rmsd function, we understand that the reason for the delays is computational. 
+
 ### References
 [1]: Ross Smith, Performance of MPI Codes Written in Python with NumPy and mpi4py, PyHPC2016, November 2016
 
